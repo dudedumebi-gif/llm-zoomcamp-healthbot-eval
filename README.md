@@ -216,34 +216,36 @@ use the app) and shows:
 
 ## Project structure
 
+```
 healthbot/
 ├── .streamlit/
-│ └── config.toml # custom theme (sage/teal clinical palette)
+│   └── config.toml            # custom theme (sage/teal clinical palette)
 ├── app/
-│ ├── streamlit_app.py # main chat UI
-│ ├── rag.py # retrieval + prompt + generation logic
-│ └── db.py # SQLite logging (conversations + feedback)
+│   ├── streamlit_app.py     # main chat UI
+│   ├── rag.py                # retrieval + prompt + generation logic
+│   └── db.py                  # SQLite logging (conversations + feedback)
 ├── ingestion/
-│ ├── scrape_articles.py # scraper for real health blog articles
-│ ├── urls.txt # list of URLs to scrape
-│ └── build_index.py # chunking + embedding + index building
+│   ├── scrape_articles.py    # scraper for real health blog articles
+│   ├── urls.txt                # list of URLs to scrape
+│   └── build_index.py        # chunking + embedding + index building
 ├── evaluation/
-│ ├── generate_ground_truth.py # auto-generates test questions
-│ ├── evaluate_retrieval.py # compares keyword/vector/hybrid search
-│ ├── evaluate_llm.py # compares prompt styles via LLM-as-judge
-│ ├── ground_truth.json # generated test questions (57 pairs)
-│ ├── retrieval_results.json # retrieval evaluation results
-│ └── llm_eval_results.json # prompt style evaluation results
+│   ├── generate_ground_truth.py  # auto-generates test questions
+│   ├── evaluate_retrieval.py     # compares keyword/vector/hybrid search
+│   ├── evaluate_llm.py           # compares prompt styles via LLM-as-judge
+│   ├── ground_truth.json         # generated test questions (57 pairs)
+│   ├── retrieval_results.json    # retrieval evaluation results
+│   └── llm_eval_results.json     # prompt style evaluation results
 ├── monitoring/
-│ └── dashboard.py # usage + feedback dashboard
+│   └── dashboard.py           # usage + feedback dashboard
 ├── data/
-│ ├── raw/sample_articles.json # seed dataset (10 articles)
-│ ├── processed/ # generated index (gitignored)
-│ └── healthbot.db # conversation + feedback log (gitignored)
+│   ├── raw/sample_articles.json   # seed dataset (10 articles)
+│   ├── processed/                  # generated index (gitignored)
+│   └── healthbot.db                # conversation + feedback log (gitignored)
 ├── Dockerfile
 ├── docker-compose.yml
 ├── requirements.txt
 └── README.md
+```
 
 ## Evaluation criteria mapping
 
