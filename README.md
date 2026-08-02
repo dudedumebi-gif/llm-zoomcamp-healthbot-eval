@@ -310,6 +310,20 @@ use the app) and shows:
 5. User feedback (👍/👎) breakdown
 6. Distribution of number of sources retrieved per answer
 
+### Screenshots
+
+**Chat interface, answering a question with sources:**
+
+![Chat example](screenshots/chatbot.png)
+
+**Monitoring dashboard:**
+
+![Monitoring dashboard](screenshots/monitoring-dash.png)
+
+**Running the full stack with Docker Compose:**
+
+![Docker running](screenshots/docker.png)
+
 ## Project structure
 
 ```
