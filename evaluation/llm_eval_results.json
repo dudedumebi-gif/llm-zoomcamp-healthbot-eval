@@ -1,0 +1,14 @@
+{
+  "default": {
+    "avg_relevance": 4.666666666666667,
+    "avg_faithfulness": 5.0
+  },
+  "concise": {
+    "avg_relevance": 4.733333333333333,
+    "avg_faithfulness": 5.0
+  },
+  "cited": {
+    "avg_relevance": 4.466666666666667,
+    "avg_faithfulness": 5.0
+  }
+}

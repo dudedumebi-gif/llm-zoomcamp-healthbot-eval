@@ -1,0 +1,10 @@
+# One article URL per line. Lines starting with # are ignored.
+# Replace these with real article URLs you want to scrape.
+# Example public health articles (verify current URLs before running,
+# sites restructure their content over time):
+#
+# https://www.healthline.com/nutrition/how-much-water-should-you-drink-per-day
+# https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/exercise/art-20048389
+# https://www.webmd.com/sleep-disorders/features/importance-of-sleep
+#
+# Add your chosen URLs below:

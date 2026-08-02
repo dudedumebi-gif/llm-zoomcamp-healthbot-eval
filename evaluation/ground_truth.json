@@ -1,0 +1,287 @@
+[
+  {
+    "question": "What is the recommended amount of sleep per night for most adults?",
+    "chunk_id": "sleep-001-0",
+    "article_id": "sleep-001"
+  },
+  {
+    "question": "Can sleeping less than 7 hours a night affect my health in any significant ways?",
+    "chunk_id": "sleep-001-0",
+    "article_id": "sleep-001"
+  },
+  {
+    "question": "How can I improve my sleep quality and stay awake during the day?",
+    "chunk_id": "sleep-001-0",
+    "article_id": "sleep-001"
+  },
+  {
+    "question": "What are some common sleep disorders that can cause difficulty falling or staying asleep?",
+    "chunk_id": "sleep-001-1",
+    "article_id": "sleep-001"
+  },
+  {
+    "question": "Can sleep apnea be treated?",
+    "chunk_id": "sleep-001-1",
+    "article_id": "sleep-001"
+  },
+  {
+    "question": "What might I ask my doctor if I'm struggling to fall or stay asleep?",
+    "chunk_id": "sleep-001-1",
+    "article_id": "sleep-001"
+  },
+  {
+    "question": "What are the main nutrients that make up macronutrients?",
+    "chunk_id": "nutrition-001-0",
+    "article_id": "nutrition-001"
+  },
+  {
+    "question": "How much protein does an average adult need per day?",
+    "chunk_id": "nutrition-001-0",
+    "article_id": "nutrition-001"
+  },
+  {
+    "question": "Why is it important to balance different types of carbohydrates and fats in my diet?",
+    "chunk_id": "nutrition-001-0",
+    "article_id": "nutrition-001"
+  },
+  {
+    "question": "What is the importance of each macronutrient?",
+    "chunk_id": "nutrition-001-1",
+    "article_id": "nutrition-001"
+  },
+  {
+    "question": "How do different macronutrients contribute to overall health?",
+    "chunk_id": "nutrition-001-1",
+    "article_id": "nutrition-001"
+  },
+  {
+    "question": "Can I eliminate an entire macronutrient from my diet?",
+    "chunk_id": "nutrition-001-1",
+    "article_id": "nutrition-001"
+  },
+  {
+    "question": "How much aerobic activity is recommended for adults per week?",
+    "chunk_id": "exercise-001-0",
+    "article_id": "exercise-001"
+  },
+  {
+    "question": "What are some examples of moderate-intensity aerobic activities?",
+    "chunk_id": "exercise-001-0",
+    "article_id": "exercise-001"
+  },
+  {
+    "question": "Can I still get health benefits from shorter bouts of exercise?",
+    "chunk_id": "exercise-001-0",
+    "article_id": "exercise-001"
+  },
+  {
+    "question": "What causes burnout?",
+    "chunk_id": "mental-health-001-0",
+    "article_id": "mental-health-001"
+  },
+  {
+    "question": "How does burnout differ from ordinary tiredness?",
+    "chunk_id": "mental-health-001-0",
+    "article_id": "mental-health-001"
+  },
+  {
+    "question": "Can burnout be cured on its own?",
+    "chunk_id": "mental-health-001-0",
+    "article_id": "mental-health-001"
+  },
+  {
+    "question": "What are some factors that can affect workloads?",
+    "chunk_id": "mental-health-001-1",
+    "article_id": "mental-health-001"
+  },
+  {
+    "question": "How can improving communication about expectations help with my job?",
+    "chunk_id": "mental-health-001-1",
+    "article_id": "mental-health-001"
+  },
+  {
+    "question": "What benefits come from having clear expectations in the workplace?",
+    "chunk_id": "mental-health-001-1",
+    "article_id": "mental-health-001"
+  },
+  {
+    "question": "What are the main bodily functions that water supports?",
+    "chunk_id": "hydration-001-0",
+    "article_id": "hydration-001"
+  },
+  {
+    "question": "How do I know if I am mildly or severely dehydrated?",
+    "chunk_id": "hydration-001-0",
+    "article_id": "hydration-001"
+  },
+  {
+    "question": "Are there any specific groups of people who need to drink more fluids than others?",
+    "chunk_id": "hydration-001-0",
+    "article_id": "hydration-001"
+  },
+  {
+    "question": "What is the typical response to thirst changes with age?",
+    "chunk_id": "hydration-001-1",
+    "article_id": "hydration-001"
+  },
+  {
+    "question": "Why do older adults need to pay closer attention to their hydration levels?",
+    "chunk_id": "hydration-001-1",
+    "article_id": "hydration-001"
+  },
+  {
+    "question": "How does decreased thirst lead to dehydration in older adults?",
+    "chunk_id": "hydration-001-1",
+    "article_id": "hydration-001"
+  },
+  {
+    "question": "What is the ideal amount of sleep for adults to have a well-functioning immune system?",
+    "chunk_id": "immune-001-0",
+    "article_id": "immune-001"
+  },
+  {
+    "question": "How can regular exercise help improve immune response?",
+    "chunk_id": "immune-001-0",
+    "article_id": "immune-001"
+  },
+  {
+    "question": "Are vaccinations still effective in preventing infections when taking certain supplements?",
+    "chunk_id": "immune-001-0",
+    "article_id": "immune-001"
+  },
+  {
+    "question": "What are the benefits of taking a supplement?",
+    "chunk_id": "immune-001-1",
+    "article_id": "immune-001"
+  },
+  {
+    "question": "Can I take supplements without consulting a doctor?",
+    "chunk_id": "immune-001-1",
+    "article_id": "immune-001"
+  },
+  {
+    "question": "How do I know if I should start taking supplements?",
+    "chunk_id": "immune-001-1",
+    "article_id": "immune-001"
+  },
+  {
+    "question": "What are the two numbers that make up a normal blood pressure reading?",
+    "chunk_id": "blood-pressure-001-0",
+    "article_id": "blood-pressure-001"
+  },
+  {
+    "question": "How does having high blood pressure increase one's risk of certain health problems?",
+    "chunk_id": "blood-pressure-001-0",
+    "article_id": "blood-pressure-001"
+  },
+  {
+    "question": "Can lifestyle changes such as diet and exercise help manage high blood pressure?",
+    "chunk_id": "blood-pressure-001-0",
+    "article_id": "blood-pressure-001"
+  },
+  {
+    "question": "What types of medication can be prescribed for this condition?",
+    "chunk_id": "blood-pressure-001-1",
+    "article_id": "blood-pressure-001"
+  },
+  {
+    "question": "How does the severity of my health issue affect treatment options?",
+    "chunk_id": "blood-pressure-001-1",
+    "article_id": "blood-pressure-001"
+  },
+  {
+    "question": "Can I be prescribed medication if I have certain risk factors?",
+    "chunk_id": "blood-pressure-001-1",
+    "article_id": "blood-pressure-001"
+  },
+  {
+    "question": "What is the recommended daily limit of added sugar?",
+    "chunk_id": "sugar-001-0",
+    "article_id": "sugar-001"
+  },
+  {
+    "question": "How does consuming sugary foods affect blood sugar levels?",
+    "chunk_id": "sugar-001-0",
+    "article_id": "sugar-001"
+  },
+  {
+    "question": "Where can I find hidden sources of added sugar in packaged foods?",
+    "chunk_id": "sugar-001-0",
+    "article_id": "sugar-001"
+  },
+  {
+    "question": "What are some common names for added sugars in food products?",
+    "chunk_id": "sugar-001-1",
+    "article_id": "sugar-001"
+  },
+  {
+    "question": "How do I identify added sugars on a label?",
+    "chunk_id": "sugar-001-1",
+    "article_id": "sugar-001"
+  },
+  {
+    "question": "Can high-fructose corn syrup be found in all types of sugary foods?",
+    "chunk_id": "sugar-001-1",
+    "article_id": "sugar-001"
+  },
+  {
+    "question": "What are the physical effects of chronic stress?",
+    "chunk_id": "stress-001-0",
+    "article_id": "stress-001"
+  },
+  {
+    "question": "How can mindfulness or meditation practices help with stress management?",
+    "chunk_id": "stress-001-0",
+    "article_id": "stress-001"
+  },
+  {
+    "question": "Can cognitive behavioral techniques really help reframe stressful thoughts?",
+    "chunk_id": "stress-001-0",
+    "article_id": "stress-001"
+  },
+  {
+    "question": "What are some effective coping mechanisms for dealing with chronic stress?",
+    "chunk_id": "stress-001-1",
+    "article_id": "stress-001"
+  },
+  {
+    "question": "Can you share specific stress management techniques?",
+    "chunk_id": "stress-001-1",
+    "article_id": "stress-001"
+  },
+  {
+    "question": "How can I find healthy ways to cope with overwhelming emotional distress?",
+    "chunk_id": "stress-001-1",
+    "article_id": "stress-001"
+  },
+  {
+    "question": "What are the main ways that skin produces vitamin D?",
+    "chunk_id": "vitamin-d-001-0",
+    "article_id": "vitamin-d-001"
+  },
+  {
+    "question": "How does living at higher latitudes affect vitamin D production?",
+    "chunk_id": "vitamin-d-001-0",
+    "article_id": "vitamin-d-001"
+  },
+  {
+    "question": "Why would a doctor recommend vitamin D supplementation?",
+    "chunk_id": "vitamin-d-001-0",
+    "article_id": "vitamin-d-001"
+  },
+  {
+    "question": "What are some common indicators for nutrient deficiencies?",
+    "chunk_id": "vitamin-d-001-1",
+    "article_id": "vitamin-d-001"
+  },
+  {
+    "question": "How is it determined whether someone has a specific nutrient deficiency?",
+    "chunk_id": "vitamin-d-001-1",
+    "article_id": "vitamin-d-001"
+  },
+  {
+    "question": "Can a blood test confirm a suspected nutrient deficiency?",
+    "chunk_id": "vitamin-d-001-1",
+    "article_id": "vitamin-d-001"
+  }
+]

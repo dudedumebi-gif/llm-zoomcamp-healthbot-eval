@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  healthbot-app:
+    build: .
+    container_name: healthbot-app
+    ports:
+      - "8501:8501"
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434/v1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+    command: streamlit run app/streamlit_app.py --server.address=0.0.0.0
+
+  healthbot-monitoring:
+    build: .
+    container_name: healthbot-monitoring
+    ports:
+      - "8502:8502"
+    volumes:
+      - ./data:/app/data
+    command: streamlit run monitoring/dashboard.py --server.address=0.0.0.0 --server.port=8502
+    depends_on:
+      - healthbot-app

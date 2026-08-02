@@ -1,0 +1,20 @@
+[
+  {
+    "retriever": "keyword",
+    "hit_rate": 0.9122807017543859,
+    "mrr": 0.8456140350877194,
+    "n_questions": 57
+  },
+  {
+    "retriever": "vector",
+    "hit_rate": 1.0,
+    "mrr": 0.956140350877193,
+    "n_questions": 57
+  },
+  {
+    "retriever": "hybrid",
+    "hit_rate": 1.0,
+    "mrr": 0.9040935672514621,
+    "n_questions": 57
+  }
+]
