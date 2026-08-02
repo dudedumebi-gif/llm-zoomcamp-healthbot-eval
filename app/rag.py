@@ -143,13 +143,75 @@ def generate_answer(query: str, chunks: list[dict], style: str = "default") -> s
     return resp.choices[0].message.content
 
 
-def answer_question(query: str, retriever: str = "hybrid", prompt_style: str = "default", top_k: int = 5) -> dict:
-    """Full RAG pipeline: retrieve -> build prompt -> generate. Returns answer + sources."""
+def rewrite_query(query: str) -> str:
+    """
+    Best-practice: query rewriting. Uses the LLM to turn a possibly vague or
+    typo-ridden user question into a clearer, more explicit search query
+    before retrieval, which can improve recall for short or ambiguous inputs.
+    """
+    prompt = f"""Rewrite the following user question into a clearer, more explicit
+search query for retrieving relevant health articles. Keep it a single question,
+fix typos, expand abbreviations, and make implicit intent explicit. Do not answer
+the question, only rewrite it. Return ONLY the rewritten query, nothing else.
+
+USER QUESTION: {query}
+
+REWRITTEN QUERY:"""
+    resp = client.chat.completions.create(
+        model=CHAT_MODEL,
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0.3,
+    )
+    return resp.choices[0].message.content.strip().strip('"')
+
+
+def rerank_chunks(query: str, chunks: list[dict], top_k: int) -> list[dict]:
+    """
+    Best-practice: document re-ranking. Uses the LLM as a relevance judge to
+    score each retrieved candidate against the original question, then keeps
+    only the top_k highest-scoring chunks.
+    """
+    scored = []
+    for c in chunks:
+        prompt = f"""On a scale of 0 to 10, how relevant is this passage to answering
+the question below? Respond with ONLY a single number, nothing else.
+
+QUESTION: {query}
+
+PASSAGE: {c['text']}
+
+RELEVANCE SCORE (0-10):"""
+        resp = client.chat.completions.create(
+            model=CHAT_MODEL,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0,
+        )
+        try:
+            score = float(resp.choices[0].message.content.strip().split()[0])
+        except (ValueError, IndexError):
+            score = 0.0
+        scored.append({**c, "rerank_score": score})
+    scored.sort(key=lambda x: x["rerank_score"], reverse=True)
+    return scored[:top_k]
+
+
+def answer_question(query: str, retriever: str = "vector", prompt_style: str = "concise",
+                     top_k: int = 5, use_query_rewriting: bool = False,
+                     use_reranking: bool = False) -> dict:
+    """Full RAG pipeline: (optional rewrite) -> retrieve -> (optional rerank) -> prompt -> generate."""
+    search_query = rewrite_query(query) if use_query_rewriting else query
+
     retrieve_fn = RETRIEVERS[retriever]
-    chunks = retrieve_fn(query, top_k=top_k)
+    fetch_k = top_k * 3 if use_reranking else top_k
+    chunks = retrieve_fn(search_query, top_k=fetch_k)
+
+    if use_reranking:
+        chunks = rerank_chunks(query, chunks, top_k=top_k)
+
     answer = generate_answer(query, chunks, style=prompt_style)
     return {
         "answer": answer,
         "sources": [{"title": c["title"], "url": c["url"]} for c in chunks],
         "chunks_used": chunks,
+        "search_query_used": search_query,
     }

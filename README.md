@@ -1,3 +1,97 @@
+# HealthBot — General Health Q&A Assistant
+
+HealthBot is a Retrieval-Augmented Generation (RAG) application that answers
+general health questions (sleep, nutrition, exercise, mental health, and
+more) using a curated knowledge base of health articles. It's built as the
+final project for the LLM Zoomcamp course.
+
+**⚠️ Disclaimer:** HealthBot provides general health information for
+educational purposes only. It is **not** a substitute for professional
+medical advice, diagnosis, or treatment. Always consult a qualified
+healthcare provider for concerns about your health.
+
+## Table of contents
+
+- [Problem description](#problem-description)
+- [Dataset](#dataset)
+- [Architecture](#architecture)
+- [Evaluation results](#evaluation-results)
+- [Setup instructions](#setup-instructions)
+- [Usage](#usage)
+- [Monitoring](#monitoring)
+- [Project structure](#project-structure)
+- [Evaluation criteria mapping](#evaluation-criteria-mapping)
+
+## Problem description
+
+People often turn to search engines with health questions and get answers
+scattered across dozens of blog posts, some outdated or inconsistent. This
+project builds a chatbot that retrieves relevant passages from a fixed,
+reviewed set of health articles and uses an LLM to synthesize a direct,
+grounded answer — with source links so the user can verify the information
+themselves, and a persistent reminder that this isn't medical advice.
+
+Example questions HealthBot can answer:
+
+- "How much sleep do adults actually need?"
+- "What's a normal blood pressure reading?"
+- "How much water should I drink a day?"
+- "What are the signs of burnout?"
+
+## Dataset
+
+The knowledge base is built from general health articles scraped from
+public health blogs (e.g. Healthline, Mayo Clinic, WebMD-style content)
+covering topics like sleep, nutrition, exercise, mental health, and common
+health metrics.
+
+- `data/raw/sample_articles.json` — 10 seed articles included so the project
+  runs out of the box without any scraping.
+- `ingestion/scrape_articles.py` — scraper to pull additional real articles
+  from URLs you provide (see [Setup instructions](#setup-instructions)).
+
+Each article has the shape:
+
+```json
+{
+  "id": "sleep-001",
+  "title": "How Much Sleep Do You Really Need?",
+  "url": "https://...",
+  "category": "Sleep",
+  "text": "Most adults need between 7 and 9 hours..."
+}
+```
+
+## Architecture
+
+```
+User question
+     │
+     ▼
+┌─────────────────────────┐
+│  Retrieval (rag.py)      │
+│  - keyword (TF-IDF)      │
+│  - vector (Ollama embed) │
+│  - hybrid (weighted mix) │──► top-k relevant chunks
+└─────────────────────────┘
+     │
+     ▼
+┌─────────────────────────┐
+│  Prompt construction     │  (3 styles: default / concise / cited)
+└─────────────────────────┘
+     │
+     ▼
+┌─────────────────────────┐
+│  LLM generation          │  (local llama3.2 via Ollama)
+└─────────────────────────┘
+     │
+     ▼
+Answer + sources ──► logged to SQLite ──► monitoring dashboard
+     │
+     ▼
+User feedback (👍/👎)
+```
+
 **Ingestion pipeline:** raw articles → chunked (150 words, 30-word overlap)
 → TF-IDF index + local embeddings computed via Ollama → saved to
 `data/processed/index.pkl` (`ingestion/build_index.py`).
@@ -174,7 +268,9 @@ Once the app is running:
    (`vector` / `hybrid` / `keyword`) and answer styles
    (`concise` / `default` / `cited`) to see how they change the response —
    `vector` and `concise` are the defaults based on our evaluation results
-   below.
+   below. You can also toggle **query rewriting** and **re-ranking** on for
+   experimentation (off by default, since they add extra local LLM calls
+   and slow down responses).
 3. Expand "Sources" under any answer to see which articles it was grounded in.
 4. Use the 👍/👎 buttons to leave feedback — this is logged and shown in the
    monitoring dashboard.
@@ -263,15 +359,21 @@ For reviewers — quick reference to where each rubric item is addressed:
 | Containerization | `Dockerfile`, `docker-compose.yml` (full stack, tested end-to-end) |
 | Reproducibility | Setup instructions above, no API key required, pinned `requirements.txt` |
 | Best practice: hybrid search | `app/rag.py::search_hybrid`, evaluated against keyword/vector above |
+| Best practice: query rewriting | `app/rag.py::rewrite_query`, toggle in sidebar |
+| Best practice: document re-ranking | `app/rag.py::rerank_chunks`, toggle in sidebar |
 
 ## Notes on scope and future improvements
 
 - The ingestion pipeline is currently a semi-automated Python script; it
   could be upgraded to a fully orchestrated pipeline (Prefect, Airflow, or
   dlt) for additional automation credit.
-- Query rewriting and document re-ranking (additional best-practice items)
-  are not yet implemented but could be added to `app/rag.py` following the
-  same pattern as `search_hybrid`.
+- Query rewriting (`app/rag.py::rewrite_query`) and document re-ranking
+  (`app/rag.py::rerank_chunks`) are implemented as optional toggles in the
+  sidebar (off by default, since each adds extra local LLM calls and
+  noticeably slows down responses). Rewriting turns a vague question into a
+  clearer search query before retrieval; re-ranking fetches a larger
+  candidate pool and has the LLM re-score each one against the original
+  question before keeping the top results.
 - Cloud deployment (e.g. Streamlit Community Cloud, an EC2 instance, or a
   managed container service) is a natural next step for the bonus points.
   Since the current setup relies on a local Ollama server, a cloud
@@ -279,4 +381,4 @@ For reviewers — quick reference to where each rubric item is addressed:
   cloud VM with Ollama installed alongside the app.
 - This project runs entirely on free, local infrastructure (Ollama for both
   the chat model and embeddings) — no API key or billing account is
-  required to reproduce any part of it, including the evaluation scripts.hit
+  required to reproduce any part of it, including the evaluation scripts.

@@ -80,11 +80,15 @@ with st.sidebar:
     retriever = st.selectbox("Retrieval method", ["vector", "hybrid", "keyword"], index=0)
     prompt_style = st.selectbox("Answer style", ["concise", "default", "cited"], index=0)
     top_k = st.slider("Number of sources to retrieve", 2, 10, 5)
+    use_query_rewriting = st.checkbox("Rewrite query before retrieval", value=False)
+    use_reranking = st.checkbox("Re-rank retrieved sources (slower)", value=False)
     st.divider()
     st.caption(
         "Retrieval method and answer style are exposed here so you can see "
         "how they affect answers — this maps to the retrieval/LLM evaluation "
-        "done in evaluation/."
+        "done in evaluation/. Query rewriting and re-ranking are best-practice "
+        "additions that use extra local LLM calls, so responses will be slower "
+        "when enabled."
     )
 
 if "messages" not in st.session_state:
@@ -111,7 +115,14 @@ if query:
     with st.chat_message("assistant", avatar="🩺"):
         with st.spinner("Thinking..."):
             start = time.time()
-            result = answer_question(query, retriever=retriever, prompt_style=prompt_style, top_k=top_k)
+            result = answer_question(
+                query,
+                retriever=retriever,
+                prompt_style=prompt_style,
+                top_k=top_k,
+                use_query_rewriting=use_query_rewriting,
+                use_reranking=use_reranking,
+            )
             elapsed = time.time() - start
 
             st.markdown(result["answer"])
